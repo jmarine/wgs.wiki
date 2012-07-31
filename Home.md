@@ -1,6 +1,8 @@
 WAMP services provider for Java
 ===============================
 
+{:toc}
+
 About
 -----
 
