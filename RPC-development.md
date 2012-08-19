@@ -1,6 +1,6 @@
 It is very easy to add new functions that can be called by WAMP clients:
 
-1) Create a new Java class that extends WampModule. The class must have a constructor with 1 parameter of type [WampApplication](#wampapplication-methods).
+1) Create a new Java class that extends WampModule. The class must have a constructor with 1 parameter of type [WampApplication](https://github.com/jmarine/wampservices/wiki/API-classes#wiki-WampApplication).
 
 2) Overrides the abstract method "getBaseURL" to specify the procURI or the base URI of the procedures that will be implemented (including the "#" separator).
 
