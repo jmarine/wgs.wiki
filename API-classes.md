@@ -1,5 +1,4 @@
-WampModule methods
-------------------
+##### WampModule methods #####
 
 This is an abstract class that provides interceptor methods for WAMP events:
 
@@ -22,9 +21,9 @@ This is an abstract class that provides interceptor methods for WAMP events:
 
 * **onEvent(WampSocket sourceClient, WampTopic topic, JsonNode event, Set<String> excluded, Set<String> eligible)**: it can be overriden to intercept event message multicasting. Remember to call the superclass method before/after your business logic.
 
-
-WampApplication methods
 ------------------------------
+
+##### WampApplication methods #####
 
 It represents a WAMP application context (URI), and also provides the following methods to help the development of modules:
 
@@ -47,6 +46,7 @@ It represents a connection with a WAMP client, and provides the following method
 
 * **publishEvent(WampTopic topic, JsonNode event, boolean excludeMe)**: broadcasts an EVENT message with the "event" object data to all clients subscribed in the topic (with the possibility to exclude the publisher).
 
+------------------------------
 
 ##### WampTopic methods ######
 
