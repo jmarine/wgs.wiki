@@ -1,3 +1,7 @@
+{:toc}
+
+------------------------------
+
 ##### WampModule methods #####
 
 This is an abstract class that provides interceptor methods for WAMP events:
