@@ -1,6 +1,9 @@
 Classes:
-[WampModule](#wampmodule-methods)
-[WampApplication](#wampapplication-methods)
+* [WampModule](#wampmodule-methods)
+* [WampApplication](#wampapplication-methods)
+* [WampSocket](#wampsocket-methods)
+* [WampTopic](#wamptopic-methods)
+* [WampException](#wampexception-methods)
 
 ------------------------------
 
