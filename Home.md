@@ -1,6 +1,10 @@
 WAMP services
 =============
 
+Features
+--------
+The current implementation supports the complete WAMP v1 specification.
+
 Development guide
 -----------------
 * [Source code](https://github.com/jmarine/wampservices/wiki/Source-code)
