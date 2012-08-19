@@ -6,9 +6,8 @@ Classes:
 * [WampException](#wampexception-methods)
 
 ------------------------------
-<a name="#wampmodule-methods">
+<a name="wampmodule-methods"/>
 ##### WampModule methods #####
-</a>
 
 This is an abstract class that provides interceptor methods for WAMP events:
 
