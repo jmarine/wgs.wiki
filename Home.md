@@ -1,4 +1,6 @@
-This repository provides [WAMP](http://wamp.ws/spec) services, and enables the development of new RPCs in Java language.
+WAMP Services
+-------------
+This repository implements [WAMP](http://wamp.ws/spec) specification, and enables the development of new extension plugins in Java language.
 
 Source code
 -----------
