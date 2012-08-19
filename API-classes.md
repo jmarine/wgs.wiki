@@ -1,4 +1,6 @@
-{:toc}
+Classes:
+[WampModule](#wampmodule-methods)
+[WampApplication](#wampapplication-methods)
 
 ------------------------------
 
