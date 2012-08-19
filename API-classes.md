@@ -1,5 +1,5 @@
 Classes:
-* [WampModule]
+* [WampModule](#WampModule)
 * [WampApplication](#WampApplication)
 * [WampSocket](#WampSocket)
 * [WampTopic](#WampTopic)
