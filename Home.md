@@ -3,7 +3,7 @@ WAMP services
 
 Features
 --------
-The current implementation supports the complete WAMP v1 specification.
+The current implementation supports the complete [WAMP v1](http://wamp.ws/spec) specification.
 
 Development guide
 -----------------
