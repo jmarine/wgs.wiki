@@ -1,14 +1,13 @@
 Classes:
-* [WampModule](#wampmodule-methods)
-* [WampApplication](#wampapplication-methods)
-* [WampSocket](#wampsocket-methods)
-* [WampTopic](#wamptopic-methods)
-* [WampException](#wampexception-methods)
+* [WampModule]
+* [WampApplication](#WampApplication)
+* [WampSocket](#WampSocket)
+* [WampTopic](#WampTopic)
+* [WampException](#WampException)
 
-
-
-WampModule methods
 ------------------
+<a name="WampModule"/>
+##### WampModule methods #####
 
 This is an abstract class that provides interceptor methods for WAMP events:
 
@@ -32,7 +31,7 @@ This is an abstract class that provides interceptor methods for WAMP events:
 * **onEvent(WampSocket sourceClient, WampTopic topic, JsonNode event, Set<String> excluded, Set<String> eligible)**: it can be overriden to intercept event message multicasting. Remember to call the superclass method before/after your business logic.
 
 ------------------------------
-
+<a name="WampApplication"/>
 ##### WampApplication methods #####
 
 It represents a WAMP application context (URI), and also provides the following methods to help the development of modules:
@@ -47,7 +46,7 @@ It represents a WAMP application context (URI), and also provides the following 
 
 
 ------------------------------
-
+<a name="WampSocket"/>
 ##### WampSocket methods #####
 
 It represents a connection with a WAMP client, and provides the following methods:
@@ -57,7 +56,7 @@ It represents a connection with a WAMP client, and provides the following method
 * **publishEvent(WampTopic topic, JsonNode event, boolean excludeMe)**: broadcasts an EVENT message with the "event" object data to all clients subscribed in the topic (with the possibility to exclude the publisher).
 
 ------------------------------
-
+<a name="WampTopic"/>
 ##### WampTopic methods ######
 
 It represents a topic for PubSub services, and provides the following methods:
@@ -70,7 +69,7 @@ It represents a topic for PubSub services, and provides the following methods:
 
 
 ------------------------------
-
+<a name="WampException"/>
 ##### WampException methods ######
 
 It allows to propagate error information to clients (to generate CALLERROR messages from RPCs).
