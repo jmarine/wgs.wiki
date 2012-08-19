@@ -1,0 +1,1 @@
+The WSG module provides user registration/authentication and group joining/communications services for multi-player online games.
