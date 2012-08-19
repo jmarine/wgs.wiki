@@ -2,6 +2,11 @@ WAMP Services
 -------------
 This repository implements [WAMP](http://wamp.ws/spec) specification, and enables the development of new extension plugins in Java language.
 
+It also implements the following services:
+
+* Game services (WSG): with user registration/authentication and group joining/communications for multi-player online games.
+
+
 Source code
 -----------
 The code is divided in two projects (compatible with [NetBeans 7.2](http://www.netbeans.org)):
