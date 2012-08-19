@@ -1,9 +1,8 @@
-Classes:
-* [WampModule](#WampModule)
 * [WampApplication](#WampApplication)
+* [WampException](#WampException)
+* [WampModule](#WampModule)
 * [WampSocket](#WampSocket)
 * [WampTopic](#WampTopic)
-* [WampException](#WampException)
 
 ------------------
 <a name="WampModule"/>
