@@ -24,7 +24,8 @@ The project WampServicesWAR provides the "wsgclient.js" JavaScript library with 
 * **listGroups(appId, callback)**
 * **newApp(name, domain, version, min, max, observable, dynamic, alliances, ai_available, roles, callback)**
 * **deleteApp(appId, callback)**
-* **openGroup(appId, gid, options, callback)**: you can use a "null" value in "gid" parameter to create a new group, or the value "automatch" to only create a new group when there isn't any group with empty slots. The possible options are: "hidden" (true/false) and a "password" (if the group is going to be restricted).
+* **openGroup(appId, gid, options, callback)**: 
+You can use a "null" value in "gid" parameter to create a new group, or the value "automatch" to only create a new group when there isn't any group with empty slots. The possible options are: "hidden" (true/false) and a "password" (if the group is going to be restricted).
 * **exitGroup(gid, callback)**
 * **updateGroup(appId, gid, state, data, automatch, hidden, observable, dynamic, alliances, callback)**
 * **updateMember(appId, gid, slot, sid, usertype, nick, role, team, callback)**
