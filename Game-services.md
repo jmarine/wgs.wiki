@@ -1,7 +1,7 @@
 The WSG module provides user registration/authentication and group joining/communications services for multi-player online games.
 
 Standalone server configuration example ("wampservices.properties"):
---------------------------------------------------------------------
+======
 
 ```html
 docroot=../wwwroot
@@ -13,11 +13,11 @@ context.wsgservice.modules=com.github.jmarine.wampservices.wsg.Module
 
 
 API functions:
---------------
-The project WampServicesWAR provides a simple JavaScript functions for the game services RPCs and basic WAMP communications (wsgclient.js):
+==============
+The project WampServicesWAR provides the "wsgclient.js" JavaScript library with functions to use game services RPCs and basic WAMP communications (wsgclient.js):
 
 WSG functions:
-
+--------------
 * **login(nick, password, callback)**
 * **register(nick, password, email, callback)**
 * **listApps(filterByDomain, callback)**
@@ -29,8 +29,8 @@ WSG functions:
 * **updateGroup(appId, gid, state, data, automatch, hidden, observable, dynamic, alliances, callback)**
 * **updateMember(appId, gid, slot, sid, usertype, nick, role, team, callback)**
 
-Other WAMP functions: 
-
+Basic WAMP functions: 
+---------------------
 * **prefix(prefix, url)**
 * **call(cmd, args, isOnlyOneArrayArg)**
 * **subscribe(topic, callback, clientSideOnly)**
