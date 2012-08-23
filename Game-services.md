@@ -14,7 +14,9 @@ context.wsgservice.modules=com.github.jmarine.wampservices.wsg.Module
 
 API functions:
 --------------
-The project WampServicesWAR provides a simple JavaScript for basic WAMP communications, and functions to access game services RPCs (wsgclient.js):
+The project WampServicesWAR provides a simple JavaScript functions for the game services RPCs and basic WAMP communications (wsgclient.js):
+
+WSG functions:
 
 * **login(nick, password, callback)**
 * **register(nick, password, email, callback)**
@@ -26,3 +28,11 @@ The project WampServicesWAR provides a simple JavaScript for basic WAMP communic
 * **exitGroup(gid, callback)**
 * **updateGroup(appId, gid, state, data, automatch, hidden, observable, dynamic, alliances, callback)**
 * **updateMember(appId, gid, slot, sid, usertype, nick, role, team, callback)**
+
+Other WAMP functions: 
+
+* **prefix(prefix, url)**
+* **call(cmd, args, isOnlyOneArrayArg)**
+* **subscribe(topic, callback, clientSideOnly)**
+* **unsubscribe(topic, callback, clientSideOnly)**
+* **publish(topic, event)**
