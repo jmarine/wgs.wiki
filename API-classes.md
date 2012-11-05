@@ -50,6 +50,8 @@ It represents a WAMP application context (URI), and also provides the following 
 
 It represents a connection with a WAMP client, and provides the following methods:
 
+* **isActive()**: return true when the underlying socket is open.
+
 * **normalizeURI(String curie)**: converts a CURIE to a fully qualified URI (using PREFIXES registered by the client).
 
 * **publishEvent(WampTopic topic, JsonNode event, boolean excludeMe)**: broadcasts an EVENT message with the "event" object data to all clients subscribed in the topic (with the possibility to exclude the publisher).
