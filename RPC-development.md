@@ -2,7 +2,7 @@ It is very easy to add new functions that can be called by WAMP clients:
 
 1) Create a new Java class that extends WampModule. The class must have a constructor with 1 parameter of type [WampApplication](https://github.com/jmarine/wampservices/wiki/API-classes#wiki-WampApplication).
 
-2) Overrides the abstract method "getBaseURL" to specify the procURI or the base URI of the procedures that will be implemented (including the "#" separator).
+2) Overrides the abstract method **getBaseURL** to specify the procURI or the base URI of the procedures that will be implemented (including the "#" separator).
 
 3) To develop new RPCs, define the methods as **public** and use the **@WampRPC** annotation (it has an optional "name" parameter to change the Java method name for the WAMP clients). You can also override the "onCall" method to intercept the RPCs, and add new business logic.
 
@@ -80,9 +80,9 @@ context.wamp1.topics=https://github.com/jmarine/wampservices#topic1,https://gith
 
 
 * For GlassFish 4+: Create a class derived from WampApplication with @WebSocketEndpoint annotation. Then  register the modules in its constructor, and define 3 methods:
-*** wsOpened annotated with @WebSocketOpen that calls to onOpen parent's method.
-*** wsClosed annotated with @WebSocketClose that calls to onClose parent's method.
-*** wsError annotated with @WebSocketError that calls to onError parent's methods.
+- wsOpened annotated with @WebSocketOpen that calls to onOpen parent's method.
+- wsClosed annotated with @WebSocketClose that calls to onClose parent's method.
+- wsError annotated with @WebSocketError that calls to onError parent's methods.
 
 Code example:
 ```java
