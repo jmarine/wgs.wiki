@@ -79,10 +79,10 @@ context.wamp1.topics=https://github.com/jmarine/wampservices#topic1,https://gith
 ```
 
 
-* For GlassFish 4+: Create a class derived from WampApplication with @WebSocketEndpoint annotation. Then  register the modules in its constructor, and define 3 methods:
-  + wsOpened annotated with @WebSocketOpen that calls to onOpen parent's method.
-  + wsClosed annotated with @WebSocketClose that calls to onClose parent's method.
-  + wsError annotated with @WebSocketError that calls to onError parent's methods.
+* For GlassFish 4+: Create a class derived from WampApplication with @WebSocketEndpoint annotation (to configure the URI of the WebSocket application). In the class constructor, register your module classes and create the topics for your application. And finally, define the following 3 methods:
+  + wsOpened: annotated with @WebSocketOpen that calls to super.onOpen.
+  + wsClosed: annotated with @WebSocketClose that calls to super.onClose.
+  + wsError: annotated with @WebSocketError that calls to super.onError.
 
 Code example:
 ```java
@@ -102,6 +102,8 @@ public class MyEndpoint extends WampApplication
     {
         try { 
             this.registerWampModule(org.acme.myapp.MyModule.class); 
+            this.createTopic("https://github.com/jmarine/wampservices#topic1", null);
+            this.createTopic("https://github.com/jmarine/wampservices#topic2", null);
         } catch(Exception ex) {
             System.err.println("MyEndpoing: Error registering module");
             ex.printStackTrace();
@@ -126,5 +128,3 @@ public class MyEndpoint extends WampApplication
 }
 
 ```
-
-
