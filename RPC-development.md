@@ -79,7 +79,10 @@ context.wamp1.topics=https://github.com/jmarine/wampservices#topic1,https://gith
 ```
 
 
-* For GlassFish 4+: Create a class derived from WampApplication with @WebSocketEndpoint annotation. And  register the modules in its constructor:
+* For GlassFish 4+: Create a class derived from WampApplication with @WebSocketEndpoint annotation. Then  register the modules in its constructor, and define 3 methods:
+*** wsOpened annotated with @WebSocketOpen that calls to onOpen parent's method.
+*** wsClosed annotated with @WebSocketClose that calls to onClose parent's method.
+*** wsError annotated with @WebSocketError that calls to onError parent's methods.
 
 Code example:
 ```java
