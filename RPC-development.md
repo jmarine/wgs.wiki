@@ -4,11 +4,7 @@ It is very easy to add new functions that can be called by WAMP clients:
 
 2) Overrides the abstract method "getBaseURL" to specify the procURI or the base URI of the procedures that will be implemented (including the "#" separator).
 
-3) To develop new RPCs, define the methods as "**public**" and use the "**@WampRPC**" annotation (it has an optional "name" parameter to change the Java method name for the WAMP clients). You can also override the "onCall" method to intercept the RPCs, and add new business logic.
-
-4) Finally, attach the modules to the WAMP application context (uri):
-* In GlassFish 3.1.2+: specify the canonical name of the classes in the "modules" init-param of the WampServlet in web.xml configuration file (separated by ',')
-* Or in WampServer: specify the canonical name of the classes in the "context.yourContextName.modules" property of the "wampservices.properties" configuration file (separated by ',')
+3) To develop new RPCs, define the methods as **public** and use the **@WampRPC** annotation (it has an optional "name" parameter to change the Java method name for the WAMP clients). You can also override the "onCall" method to intercept the RPCs, and add new business logic.
 
 Code example:
 
@@ -64,15 +60,68 @@ public class MyModule extends WampModule
 }
 ```
 
+
+4) Finally, attach the modules to the WAMP application context (uri):
+
+* For "WampServer" (standalone server): specify the canonical name of the classes in the "context.yourContextName.modules" property of the "wampservices.properties" configuration file (separated by ',')
+
+
 Configuration example:
 
 ```html
 docroot=../wwwroot
 
 contexts=wamp1
-context.wamp1.uri=/wamp1
+context.wamp1.uri=/myuri
 context.wamp1.modules=org.acme.myapp.MyModule
 context.wamp1.topics=https://github.com/jmarine/wampservices#topic1,https://github.com/jmarine/wampservices#topic2
 
 ```
+
+
+* For GlassFish 4+: Create a class derived from WampApplication with @WebSocketEndpoint annotation. And  register the modules in its constructor:
+
+Code example:
+```java
+import com.github.jmarine.wampservices.WampApplication;
+import javax.net.websocket.CloseReason;
+import javax.net.websocket.Session;
+import javax.net.websocket.annotations.WebSocketClose;
+import javax.net.websocket.annotations.WebSocketEndpoint;
+import javax.net.websocket.annotations.WebSocketError;
+import javax.net.websocket.annotations.WebSocketOpen;
+
+
+@WebSocketEndpoint(value="/myuri")
+public class MyEndpoint extends WampApplication 
+{
+    public MyEndpoint()
+    {
+        try { 
+            this.registerWampModule(org.acme.myapp.MyModule.class); 
+        } catch(Exception ex) {
+            System.err.println("MyEndpoing: Error registering module");
+            ex.printStackTrace();
+        }
+    }
+    
+    @WebSocketOpen
+    public void wsOpened(Session session) {
+        super.onOpen(session);
+    }
+    
+    @WebSocketClose
+    public void wsClosed(Session session) {
+        super.onClose(session, null);
+    }
+
+    @WebSocketError
+    public void wsError(Throwable thr, Session session) {
+        super.onError(thr, session);
+    }
+
+}
+
+```
+
 
