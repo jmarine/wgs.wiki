@@ -29,6 +29,8 @@ This is an abstract class that provides interceptor methods for WAMP events:
 
 * **onEvent(WampSocket sourceClient, WampTopic topic, JsonNode event, Set<String> excluded, Set<String> eligible)**: it can be overriden to intercept event message multicasting. Remember to call the superclass method before/after your business logic.
 
+* **onMetaEvent(WampTopic topic, String metatopic, JsonNode metaevent, WampSocket toClient)**: it can be overriden to intercept metaevent messages. Remember to call the superclass method before/after your business logic.
+
 ------------------------------
 <a name="WampApplication"/>
 ##### WampApplication methods #####
