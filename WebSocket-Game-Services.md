@@ -41,3 +41,4 @@ You can use a "null" value in "gid" parameter to create a new group, or the valu
   + "clientSideOnly": allows to register callbacks on the client-side without sending a "SUBSCRIBE" message to the server (that can be useful when the subscription is implicity registered on the server-side module).
 * **unsubscribe(topic, callback, clientSideOnly)**
 * **publish(topic, event)**
+* **setSubscriptionStatus(socket, topicName, newStatus)**
