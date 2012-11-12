@@ -5,6 +5,32 @@
 * [WampTopic](#WampTopic)
 
 ------------------
+<a name="WampApplication"/>
+##### WampApplication methods #####
+
+It represents a WAMP application context (URI), and also provides the following methods to help the development of modules:
+
+* **createTopic(String topicFQname, WampTopicOptions options)**: dinamically creates a new topic to be used by WAMP clients.
+
+* **getTopic(String topicFQname)**: gets a WampTopic by its fully qualified name.
+
+* **removeTopic(String topicFQname)**: dinamically removes a topic.
+
+* **publishEvent(String publisherId, WampTopic topic, JsonNode event, Set<String> excluded, Set<String> eligible)**: broadcast an EVENT message with the "event" object data to the "eligible" list of clients (sessionIds), with the exception of the clients in the "excluded" list (sessionIds).
+
+
+------------------------------
+<a name="WampException"/>
+##### WampException methods ######
+
+It allows to propagate error information to clients (to generate CALLERROR messages from RPCs).
+
+* **WampException(errorURI, errorDesc)**: Constructor with errorURI and errorDesc information.
+
+* **WampException(errorURI, errorDesc, errorDetails)**: Constructor with errorURI, errorDesc and errorDetails information.
+
+
+------------------------------
 <a name="WampModule"/>
 ##### WampModule methods #####
 
@@ -31,20 +57,6 @@ This is an abstract class that provides interceptor methods for WAMP events:
 
 
 ------------------------------
-<a name="WampApplication"/>
-##### WampApplication methods #####
-
-It represents a WAMP application context (URI), and also provides the following methods to help the development of modules:
-
-* **createTopic(String topicFQname, WampTopicOptions options)**: dinamically creates a new topic to be used by WAMP clients.
-
-* **getTopic(String topicFQname)**: gets a WampTopic by its fully qualified name.
-
-* **removeTopic(String topicFQname)**: dinamically removes a topic.
-
-* **publishEvent(String publisherId, WampTopic topic, JsonNode event, Set<String> excluded, Set<String> eligible)**: broadcast an EVENT message with the "event" object data to the "eligible" list of clients (sessionIds), with the exception of the clients in the "excluded" list (sessionIds).
-
-------------------------------
 <a name="WampSocket"/>
 ##### WampSocket methods #####
 
@@ -55,6 +67,7 @@ It represents a connection with a WAMP client, and provides the following method
 * **normalizeURI(String curie)**: converts a CURIE to a fully qualified URI (using PREFIXES registered by the client).
 
 * **publishEvent(WampTopic topic, JsonNode event, boolean excludeMe)**: broadcasts an EVENT message with the "event" object data to all clients subscribed in the topic (with the possibility to exclude the publisher).
+
 
 ------------------------------
 <a name="WampTopic"/>
@@ -69,13 +82,5 @@ It represents a topic for PubSub services, and provides the following methods:
 * **getSubscription(String sessionId)**: gets subscription information for the client with the specified sessionId.
 
 
-------------------------------
-<a name="WampException"/>
-##### WampException methods ######
 
-It allows to propagate error information to clients (to generate CALLERROR messages from RPCs).
-
-* **WampException(errorURI, errorDesc)**: Constructor with errorURI and errorDesc information.
-
-* **WampException(errorURI, errorDesc, errorDetails)**: Constructor with errorURI, errorDesc and errorDetails information.
 
