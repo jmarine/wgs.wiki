@@ -29,7 +29,6 @@ This is an abstract class that provides interceptor methods for WAMP events:
 
 * **onEvent(WampSocket sourceClient, WampTopic topic, JsonNode event, Set<String> excluded, Set<String> eligible)**: it can be overriden to intercept event message multicasting. Remember to call the superclass method before/after your business logic.
 
-* **onMetaEvent(WampTopic topic, String metatopic, JsonNode metaevent, WampSocket toClient)**: it can be overriden to intercept metaevent messages. Remember to call the superclass method before/after your business logic.
 
 ------------------------------
 <a name="WampApplication"/>
@@ -43,8 +42,7 @@ It represents a WAMP application context (URI), and also provides the following 
 
 * **removeTopic(String topicFQname)**: dinamically removes a topic.
 
-* **publishEvent(String publisherId, WampTopic topic, JsonNode event, Set<String> excluded, Set<String> eligible)**: broadcast and EVENT message with the "event" object data to the "eligible" list of clients (sessionIds), with the exception of the clients in the "excluded" list (sessionIds).
-
+* **publishEvent(String publisherId, WampTopic topic, JsonNode event, Set<String> excluded, Set<String> eligible)**: broadcast an EVENT message with the "event" object data to the "eligible" list of clients (sessionIds), with the exception of the clients in the "excluded" list (sessionIds).
 
 ------------------------------
 <a name="WampSocket"/>
