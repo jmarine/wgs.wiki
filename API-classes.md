@@ -1,4 +1,5 @@
 * [WampApplication](#WampApplication)
+* [WampEndpoint](#WampEndpoint)
 * [WampException](#WampException)
 * [WampModule](#WampModule)
 * [WampSocket](#WampSocket)
@@ -8,7 +9,7 @@
 <a name="WampApplication"/>
 ##### WampApplication methods #####
 
-It represents a WAMP application context (URI), and also provides the following methods to help the development of modules:
+It provides WAMP services, and does the communications between the clients. It has the following methods to help the development of modules:
 
 * **createTopic(String topicFQname, WampTopicOptions options)**: dinamically creates a new topic to be used by WAMP clients.
 
@@ -17,6 +18,15 @@ It represents a WAMP application context (URI), and also provides the following 
 * **removeTopic(String topicFQname)**: dinamically removes a topic.
 
 * **publishEvent(String publisherId, WampTopic topic, JsonNode event, Set<String> excluded, Set<String> eligible)**: broadcast an EVENT message with the "event" object data to the "eligible" list of clients (sessionIds), with the exception of the clients in the "excluded" list (sessionIds).
+
+
+------------------
+<a name="WampEndpoint"/>
+##### WampEndpoint methods #####
+It represents a websocket endpoint (URI), and implements the WAMP specification. It has the following methods:
+
+* **getWampApplication()**: return a reference to the WAMP services provider.
+* **getSession()**: returns the current websocket's session
 
 
 ------------------------------
