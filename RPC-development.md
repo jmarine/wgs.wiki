@@ -107,8 +107,7 @@ public class MyEndpoint extends WampEndpoint
             } 
         };
  
-    public MyEndpoint()
-    {
+    public MyEndpoint() {
         super(myApplication);
     }
     
