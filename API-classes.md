@@ -26,6 +26,7 @@ It provides WAMP services, and does the communications between the clients. It h
 It represents a websocket endpoint (URI), and implements the WAMP specification. It has the following methods:
 
 * **getWampApplication()**: return a reference to the WAMP services provider.
+
 * **getSession()**: returns the current websocket's session
 
 
