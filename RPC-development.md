@@ -96,18 +96,19 @@ import javax.net.websocket.annotations.WebSocketOpen;
 
 
 @WebSocketEndpoint(value="/myuri")
-public class MyEndpoint extends WampApplication 
+public class MyEndpoint extends WampEndpoint
 {
+    private static WampApplication myApplication = new WampApplication() {
+            {   // annonymous class constructor:    
+                registerWampModule(com.github.jmarine.wampservices.wgs.Module.class); 
+                createTopic("https://github.com/jmarine/wampservices#topic1", null);
+                createTopic("https://github.com/jmarine/wampservices#topic2", null);
+            } 
+        };
+ 
     public MyEndpoint()
     {
-        try { 
-            this.registerWampModule(org.acme.myapp.MyModule.class); 
-            this.createTopic("https://github.com/jmarine/wampservices#topic1", null);
-            this.createTopic("https://github.com/jmarine/wampservices#topic2", null);
-        } catch(Exception ex) {
-            System.err.println("MyEndpoing: Error registering module");
-            ex.printStackTrace();
-        }
+        super(myApplication);
     }
     
     @WebSocketOpen
@@ -116,13 +117,13 @@ public class MyEndpoint extends WampApplication
     }
     
     @WebSocketClose
-    public void wsClosed(Session session) {
-        super.onClose(session, null);
+    public void wsClosed() {
+        super.onClose(null);
     }
 
     @WebSocketError
-    public void wsError(Throwable thr, Session session) {
-        super.onError(thr, session);
+    public void wsError(Throwable thr) {
+        super.onError(thr);
     }
 
 }
