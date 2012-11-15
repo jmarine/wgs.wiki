@@ -79,7 +79,7 @@ context.wamp1.topics=https://github.com/jmarine/wampservices#topic1,https://gith
 ```
 
 
-* For GlassFish 4+: Create a class derived from WampApplication with @WebSocketEndpoint annotation (to configure the URI of the WebSocket application). In the class constructor, register your module classes and create the topics for your application. And finally, define the following 3 methods:
+* For GlassFish 4+: Create a class derived from WampEndpoint with @WebSocketEndpoint annotation (to configure the URI of the WebSocket application). Then, define a WampApplication with the module classes and the needed topics, that will be used to initialize the endpoint's base constructor. And finally, define the following 3 methods:
   + wsOpened: annotated with @WebSocketOpen that calls to super.onOpen.
   + wsClosed: annotated with @WebSocketClose that calls to super.onClose.
   + wsError: annotated with @WebSocketError that calls to super.onError.
@@ -87,12 +87,13 @@ context.wamp1.topics=https://github.com/jmarine/wampservices#topic1,https://gith
 Code example:
 ```java
 import com.github.jmarine.wampservices.WampApplication;
-import javax.net.websocket.CloseReason;
-import javax.net.websocket.Session;
-import javax.net.websocket.annotations.WebSocketClose;
-import javax.net.websocket.annotations.WebSocketEndpoint;
-import javax.net.websocket.annotations.WebSocketError;
-import javax.net.websocket.annotations.WebSocketOpen;
+import com.github.jmarine.wampservices.WampEndpoint;
+import javax.websocket.CloseReason;
+import javax.websocket.Session;
+import javax.websocket.WebSocketClose;
+import javax.websocket.WebSocketEndpoint;
+import javax.websocket.WebSocketError;
+import javax.websocket.WebSocketOpen;
 
 
 @WebSocketEndpoint(value="/myuri")
