@@ -101,7 +101,7 @@ public class MyEndpoint extends WampEndpoint
 {
     private static WampApplication myApplication = new WampApplication() {
             {   // annonymous class constructor:    
-                registerWampModule(com.github.jmarine.wampservices.wgs.Module.class); 
+                registerWampModule(org.acme.myapp.MyModule.class); 
                 createTopic("https://github.com/jmarine/wampservices#topic1", null);
                 createTopic("https://github.com/jmarine/wampservices#topic2", null);
             } 
