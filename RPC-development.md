@@ -79,7 +79,7 @@ context.wamp1.topics=https://github.com/jmarine/wampservices#topic1,https://gith
 ```
 
 
-* For GlassFish 4+: Create a class derived from WampEndpoint with @WebSocketEndpoint annotation (to configure the URI of the WebSocket application). Then, define a WampApplication with the module classes and the needed topics, that will be used to initialize the endpoint's base constructor. And finally, define the following 3 methods:
+* For GlassFish 4+: Create a class derived from WampEndpoint with @WebSocketEndpoint annotation (to configure the URI of the WebSocket application). Then, override onApplicationStart method to register the module classes and the needed topics, that will be used in your endpoint. And finally, define the following 3 methods:
   + wsOpened: annotated with @WebSocketOpen that calls to super.onOpen.
   + wsClosed: annotated with @WebSocketClose that calls to super.onClose.
   + wsError: annotated with @WebSocketError that calls to super.onError.
@@ -96,26 +96,23 @@ import javax.websocket.WebSocketError;
 import javax.websocket.WebSocketOpen;
 
 
-@WebSocketEndpoint(value="/myuri")
+@WebSocketEndpoint(value="/myuri", configuration=WampApplication.class, subprotocols={"wamp"})
 public class MyEndpoint extends WampEndpoint
 {
-    private static WampApplication myApplication = new WampApplication() {
-            {   // annonymous class constructor:    
-                registerWampModule(org.acme.myapp.MyModule.class); 
-                createTopic("https://github.com/jmarine/wampservices#topic1", null);
-                createTopic("https://github.com/jmarine/wampservices#topic2", null);
-            } 
-        };
- 
-    public MyEndpoint() {
-        super(myApplication);
+    @Override
+    public void onApplicationStart(WampApplication app) { 
+        super.onApplicationStart(app);
+        app.registerWampModule(org.acme.myapp.MyModule.class); 
+        app.createTopic("https://github.com/jmarine/wampservices#topic1", null);
+        app.createTopic("https://github.com/jmarine/wampservices#topic2", null);
     }
     
     @WebSocketOpen
-    public void wsOpened(Session session) {
-        super.onOpen(session);
+    public void wsOpened(Session session, EndpointConfiguration endpointConfiguration) {
+        super.onOpen(session, endpointConfiguration);
     }
-    
+
+   
     @WebSocketClose
     public void wsClosed() {
         super.onClose(null);
