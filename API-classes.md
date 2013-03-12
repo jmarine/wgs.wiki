@@ -29,6 +29,7 @@ It represents a websocket endpoint (URI), and implements the WAMP specification.
 
 * **getSession()**: returns the current websocket's session
 
+* **onApplicationStart()**: it can be overriden to intercept the first time that the endpoint class is created, and initialize the needed topics and WAMP modules for the websocket application.
 
 ------------------------------
 <a name="WampException"/>
