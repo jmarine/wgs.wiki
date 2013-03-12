@@ -89,14 +89,15 @@ Code example:
 import com.github.jmarine.wampservices.WampApplication;
 import com.github.jmarine.wampservices.WampEndpoint;
 import javax.websocket.CloseReason;
+import javax.websocket.EndpointConfig;
 import javax.websocket.Session;
-import javax.websocket.WebSocketClose;
-import javax.websocket.WebSocketEndpoint;
-import javax.websocket.WebSocketError;
-import javax.websocket.WebSocketOpen;
+import javax.websocket.OnClose;
+import javax.websocket.OnError;
+import javax.websocket.OnOpen;
+import javax.websocket.server.ServerEndpoint;
 
 
-@WebSocketEndpoint(value="/myuri", configuration=WampApplication.class, subprotocols={"wamp"})
+@WebSocketEndpoint(value="/myuri", configurator=WampApplication.class, subprotocols={"wamp"})
 public class MyEndpoint extends WampEndpoint
 {
     @Override
@@ -107,20 +108,20 @@ public class MyEndpoint extends WampEndpoint
         app.createTopic("https://github.com/jmarine/wampservices#topic2", null);
     }
     
-    @WebSocketOpen
-    public void wsOpened(Session session, EndpointConfiguration endpointConfiguration) {
+    @OnOpen
+    public void wsOpened(Session session, EndpointConfig endpointConfiguration) {
         super.onOpen(session, endpointConfiguration);
     }
 
    
-    @WebSocketClose
-    public void wsClosed() {
-        super.onClose(null);
+    @OnClose
+    public void wsClosed(Session session) {
+        super.onClose(session, null);;
     }
 
-    @WebSocketError
-    public void wsError(Throwable thr) {
-        super.onError(thr);
+    @OnError
+    public void wsError(Session session, Throwable thr) {
+        super.onError(session, thr);
     }
 
 }
