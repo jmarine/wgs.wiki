@@ -2,7 +2,7 @@ The WGS module provides the following services for multi-player online games:
 * local user registration/authentication.
 * authentication with OpenID Connect providers.
 * group creation/joining/listing (classified by applications and domains)
-* communication between users of each group 
+* presence service and communication between users of each group 
 (including broadcast to all group members, and multicast to members of the same team).
 
 
