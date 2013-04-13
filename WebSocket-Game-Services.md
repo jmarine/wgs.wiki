@@ -14,7 +14,7 @@ docroot=../wwwroot
 
 contexts=wgs
 context.wgs.uri=/wgs
-context.wgs.modules=com.github.jmarine.wampservices.wgs.Module
+context.wgs.modules=org.wampservices.wgs.Module
 ```
 
 
