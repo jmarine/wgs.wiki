@@ -11,10 +11,10 @@ Code example:
 ```java
 package org.acme.myapp;
 
-import com.github.jmarine.wampservices.WampApplication;
-import com.github.jmarine.wampservices.WampModule;
-import com.github.jmarine.wampservices.WampRPC;
-import com.github.jmarine.wampservices.WampSocket;
+import org.wampservices.WampApplication;
+import org.wampservices.WampModule;
+import org.wampservices.WampRPC;
+import org.wampservices.WampSocket;
 import org.codehaus.jackson.node.ArrayNode;
 
 public class MyModule extends WampModule
@@ -79,15 +79,15 @@ context.wamp1.topics=https://github.com/jmarine/wampservices#topic1,https://gith
 ```
 
 
-* For GlassFish 4+: Create a class derived from WampEndpoint with @WebSocketEndpoint annotation (to configure the URI of the WebSocket application). Then, override onApplicationStart method to register the module classes and the needed topics, that will be used in your endpoint. And finally, define the following 3 methods:
-  + wsOpened: annotated with @WebSocketOpen that calls to super.onOpen.
-  + wsClosed: annotated with @WebSocketClose that calls to super.onClose.
-  + wsError: annotated with @WebSocketError that calls to super.onError.
+* For GlassFish 4+: Create a class derived from WampEndpoint with @ServerEndpoint annotation (to configure the URI of the WebSocket application). Then, override onApplicationStart method to register the module classes and the needed topics, that will be used in your endpoint. And finally, define the following 3 methods:
+  + wsOpened: annotated with @OnOpen that calls to super.onOpen.
+  + wsClosed: annotated with @OnClose that calls to super.onClose.
+  + wsError: annotated with @OnError that calls to super.onError.
 
 Code example:
 ```java
-import com.github.jmarine.wampservices.WampApplication;
-import com.github.jmarine.wampservices.WampEndpoint;
+import org.wampservices.WampApplication;
+import org.wampservices.WampEndpoint;
 import javax.websocket.CloseReason;
 import javax.websocket.EndpointConfig;
 import javax.websocket.Session;
@@ -97,7 +97,7 @@ import javax.websocket.OnOpen;
 import javax.websocket.server.ServerEndpoint;
 
 
-@WebSocketEndpoint(value="/myuri", configurator=WampApplication.class, subprotocols={"wamp"})
+@ServerEndpoint(value="/myuri", configurator=WampApplication.class, subprotocols={"wamp"})
 public class MyEndpoint extends WampEndpoint
 {
     @Override
@@ -112,11 +112,10 @@ public class MyEndpoint extends WampEndpoint
     public void wsOpened(Session session, EndpointConfig endpointConfiguration) {
         super.onOpen(session, endpointConfiguration);
     }
-
    
     @OnClose
     public void wsClosed(Session session) {
-        super.onClose(session, null);;
+        super.onClose(session, null);
     }
 
     @OnError
