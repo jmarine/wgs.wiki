@@ -79,50 +79,49 @@ context.wamp1.topics=https://github.com/jmarine/wampservices#topic1,https://gith
 ```
 
 
-* For GlassFish 4+: Create a class derived from WampEndpoint with @ServerEndpoint annotation (to configure the URI of the WebSocket application). Then, override onApplicationStart method to register the module classes and the needed topics, that will be used in your endpoint. And finally, define the following 3 methods:
-  + wsOpened: annotated with @OnOpen that calls to super.onOpen.
-  + wsClosed: annotated with @OnClose that calls to super.onClose.
-  + wsError: annotated with @OnError that calls to super.onError.
+* For GlassFish 4+: Create a classe derived from WampEndpoint that overrides onApplicationStart method to register the module classes and the needed topics used by your endpoint. And also, create another class derived from ServerApplicationConfig to configure the URL and the new endpoint class.
 
 Code example:
 ```java
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+import javax.websocket.Endpoint;
+import javax.websocket.server.ServerApplicationConfig;
+import javax.websocket.server.ServerEndpointConfig;
+
 import org.wampservices.WampApplication;
 import org.wampservices.WampEndpoint;
-import javax.websocket.CloseReason;
-import javax.websocket.EndpointConfig;
-import javax.websocket.Session;
-import javax.websocket.OnClose;
-import javax.websocket.OnError;
-import javax.websocket.OnOpen;
-import javax.websocket.server.ServerEndpoint;
 
 
-@ServerEndpoint(value="/myuri", configurator=WampApplication.class, subprotocols={"wamp"})
-public class MyEndpoint extends WampEndpoint
+public class MyApplicationConfig implements ServerApplicationConfig 
 {
-    @Override
-    public void onApplicationStart(WampApplication app) { 
-        super.onApplicationStart(app);
-        app.registerWampModule(org.acme.myapp.MyModule.class); 
-        app.createTopic("https://github.com/jmarine/wampservices#topic1", null);
-        app.createTopic("https://github.com/jmarine/wampservices#topic2", null);
-    }
-    
-    @OnOpen
-    public void wsOpened(Session session, EndpointConfig endpointConfiguration) {
-        super.onOpen(session, endpointConfiguration);
-    }
-   
-    @OnClose
-    public void wsClosed(Session session) {
-        super.onClose(session, null);
-    }
+  @Override
+  public Set<ServerEndpointConfig> getEndpointConfigs(Set<Class<? extends Endpoint>> set) {
+    return new HashSet<ServerEndpointConfig>() {
+      {
+        add(new WampApplication(MyEndpoint.class, "/theurl"));
+      }
+    };
+  }
 
-    @OnError
-    public void wsError(Session session, Throwable thr) {
-        super.onError(session, thr);
+  @Override
+  public Set<Class<?>> getAnnotatedEndpointClasses(Set<Class<?>> set) {
+    return Collections.emptySet();
+  }
+  
+
+  public static class MyEndpoint extends WampEndpoint
+  {
+        @Override
+        public void onApplicationStart(WampApplication app) { 
+            super.onApplicationStart(app);
+            app.registerWampModule(org.acme.myapp.MyModule.class); 
+            app.createTopic("https://github.com/jmarine/wampservices#topic1", null);
+            app.createTopic("https://github.com/jmarine/wampservices#topic2", null);
+        }
     }
 
 }
-
+    
 ```
