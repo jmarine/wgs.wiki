@@ -100,7 +100,7 @@ public class MyApplicationConfig implements ServerApplicationConfig
   public Set<ServerEndpointConfig> getEndpointConfigs(Set<Class<? extends Endpoint>> set) {
     return new HashSet<ServerEndpointConfig>() {
       {
-        add(new WampApplication(MyEndpoint.class, "/myuri"));
+        add(new WampApplication(WampApplication.WAMPv2, MyEndpoint.class, "/myuri"));
       }
     };
   }
