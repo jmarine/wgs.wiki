@@ -11,10 +11,10 @@ Code example:
 ```java
 package org.acme.myapp;
 
-import org.wampservices.WampApplication;
-import org.wampservices.WampModule;
-import org.wampservices.WampRPC;
-import org.wampservices.WampSocket;
+import org.wgs.wamp.WampApplication;
+import org.wgs.wamp.WampModule;
+import org.wgs.wamp.WampRPC;
+import org.wgs.wamp.WampSocket;
 import org.codehaus.jackson.node.ArrayNode;
 
 public class MyModule extends WampModule
@@ -63,7 +63,7 @@ public class MyModule extends WampModule
 
 4) Finally, attach the modules to the WAMP application context (uri):
 
-* For "WampServer" (standalone server): specify the canonical name of the classes in the "context.yourContextName.modules" property of the "wampservices.properties" configuration file (separated by ',')
+* When using the standalone server: specify the canonical name of the classes in the "context.yourContextName.modules" property of the "wgs.properties" configuration file (separated by ',')
 
 
 Configuration example:
@@ -90,8 +90,8 @@ import javax.websocket.Endpoint;
 import javax.websocket.server.ServerApplicationConfig;
 import javax.websocket.server.ServerEndpointConfig;
 
-import org.wampservices.WampApplication;
-import org.wampservices.WampEndpoint;
+import org.wgs.wamp.WampApplication;
+import org.wgs.wamp.WampEndpoint;
 
 
 public class MyApplicationConfig implements ServerApplicationConfig 
