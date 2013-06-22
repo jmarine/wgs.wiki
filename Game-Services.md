@@ -1,20 +1,12 @@
-The WGS module provides the following services for multi-player online games:
-* local user registration/authentication.
-* authentication with OpenID Connect providers.
-* group creation/joining/listing (classified by applications and domains)
-* presence service and communication between users of each group 
-(including broadcast to all group members, and multicast to members of the same team).
-
-
-Standalone server configuration example ("wampservices.properties"):
---------------------------------------------------------------------
+Standalone server (configurable with "wgs.properties"):
+-------------------------------------------------------
 
 ```html
 docroot=../wwwroot
 
 contexts=wgs
 context.wgs.uri=/wgs
-context.wgs.modules=org.wampservices.wgs.Module
+context.wgs.modules=org.wgs.core.Module
 ```
 
 
