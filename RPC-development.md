@@ -1,8 +1,8 @@
 It is very easy to add new functions that can be called by WAMP clients:
 
-1) Create a new Java class that extends **WampModule**. The class must have a constructor with 1 parameter of type [WampApplication](https://github.com/jmarine/wampservices/wiki/API-classes#wiki-WampApplication).
+1) Create a new Java class that extends **WampModule**. The class must have a constructor with 1 parameter of the type [WampApplication](https://github.com/jmarine/wgs/wiki/API-classes#wiki-WampApplication).
 
-2) Overrides the abstract method **getBaseURL** to specify the procURI or the base URI of the procedures that will be implemented (including the "#" separator).
+2) The class must also use the **@WampNamespace** annotation to specify the base URI of the procedures/topics that will be defined by the module (including the "#" separator).
 
 3) To develop new RPCs, define the methods as **public** and use the **@WampRPC** annotation (it has an optional "name" parameter to change the Java method name for the WAMP clients). You can also override the "onCall" method to intercept the RPCs, and add new business logic.
 
@@ -13,10 +13,12 @@ package org.acme.myapp;
 
 import org.wgs.wamp.WampApplication;
 import org.wgs.wamp.WampModule;
+import org.wgs.wamp.WampNamespace;
 import org.wgs.wamp.WampRPC;
 import org.wgs.wamp.WampSocket;
 import org.codehaus.jackson.node.ArrayNode;
 
+@WampNamespace("http://mycompany.domain/myservice#")
 public class MyModule extends WampModule
 {
     private WampApplication wampApp = null;
@@ -24,11 +26,6 @@ public class MyModule extends WampModule
     public MyModule(WampApplication app) {
         super(app);
         this.wampApp = app;
-    }
-
-    @Override
-    public String getBaseURL() {
-        return "http://mycompany.domain/myservice#";
     }
 
     @WampRPC(name="sum")
@@ -117,8 +114,8 @@ public class MyApplicationConfig implements ServerApplicationConfig
         public void onApplicationStart(WampApplication app) { 
             super.onApplicationStart(app);
             app.registerWampModule(org.acme.myapp.MyModule.class); 
-            app.createTopic("https://github.com/jmarine/wampservices#topic1", null);
-            app.createTopic("https://github.com/jmarine/wampservices#topic2", null);
+            app.createTopic("http://wgs.org#topic1", null);
+            app.createTopic("http://wgs.org#topic2", null);
         }
     }
 
