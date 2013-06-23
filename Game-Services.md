@@ -1,13 +1,13 @@
-The game services are provided by **org.wgs.core.Module** class.
-It should be registered to the WampApplication.
-For example:
+The game services are provided by **org.wgs.core.Module** class, that must be registered to the WampApplication context.
 
-Glassfish 4:
-------------
+For Glassfish 4:
+----------------
+The project WgsWebApp includes a the class "ServerApplicationConfig" class (JSR-356), that registers the module and defines a websocket endpoint in the "/wgs" uri context.
 
 
-Standalone server (configurable with "wgs.properties"):
--------------------------------------------------------
+For the Standalone server:
+--------------------------
+Set up the uri and the org.wgs.core.Module in the "wgs.properties" configuration file:
 
 ```html
 docroot=../wwwroot
@@ -17,7 +17,7 @@ context.wgs.uri=/wgs
 context.wgs.modules=org.wgs.core.Module
 ```
 
-The project WgsWebApp provides the "wgsclient.js" JavaScript library with functions to use game services RPCs and basic WAMP communications:
+The project WgsWebApp also provides the "wgsclient.js" JavaScript library with functions to use game services RPCs and basic WAMP communications:
 
 ##### WGS functions:#####
 
