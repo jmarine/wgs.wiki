@@ -2,7 +2,7 @@ The game services are implemented by **org.wgs.core.Module** class, that must be
 
 ##### In Glassfish 4: #####
 
-The project WgsWebApp includes a the class "ServerApplicationConfig" class (JSR-356), that registers the module and defines a websocket endpoint in the "/wgs" uri context.
+The project WgsWebApp includes the class "WgsApplicationConfig" class, that registers the module and defines a websocket endpoint in the "/wgs" uri context, using the JSR-356 specification (Java API for WebSockets).
 
 
 ##### In the standalone server: #####
