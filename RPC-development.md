@@ -71,7 +71,7 @@ docroot=../wwwroot
 contexts=wamp1
 context.wamp1.uri=/myuri
 context.wamp1.modules=org.acme.myapp.MyModule
-context.wamp1.topics=https://github.com/jmarine/wampservices#topic1,https://github.com/jmarine/wampservices#topic2
+context.wamp1.topics=http://mycompany.domain/myservice#topic1,http://mycompany.domain/myservice#topic2
 
 ```
 
@@ -114,8 +114,8 @@ public class MyApplicationConfig implements ServerApplicationConfig
         public void onApplicationStart(WampApplication app) { 
             super.onApplicationStart(app);
             app.registerWampModule(org.acme.myapp.MyModule.class); 
-            app.createTopic("http://wgs.org#topic1", null);
-            app.createTopic("http://wgs.org#topic2", null);
+            app.createTopic("http://mycompany.domain/myservice#topic1", null);
+            app.createTopic("http://mycompany.domain/myservice#topic2", null);
         }
     }
 
