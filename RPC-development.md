@@ -2,7 +2,7 @@ It is very easy to add new functions that can be called by WAMP clients:
 
 1) Create a new Java class that extends **WampModule**. The class must have a constructor with 1 parameter of the type [WampApplication](https://github.com/jmarine/wgs/wiki/API-classes#wiki-WampApplication).
 
-2) The class must also use the **@WampNamespace** annotation to specify the base URI of the procedures/topics that will be defined by the module (including the "#" separator).
+2) The class must also use the **@WampNamespace** annotation to specify the base URI of the procedures/topics that will be defined by the module.
 
 3) To develop new RPCs, define the methods as **public** and use the **@WampRPC** annotation (it has an optional "name" parameter to change the Java method name for the WAMP clients). You can also override the "onCall" method to intercept the RPCs, and add new business logic.
 
@@ -18,7 +18,7 @@ import org.wgs.wamp.WampRPC;
 import org.wgs.wamp.WampSocket;
 import org.codehaus.jackson.node.ArrayNode;
 
-@WampNamespace("http://mycompany.domain/myservice#")
+@WampNamespace("http://mycompany.domain/myservice")
 public class MyModule extends WampModule
 {
     private WampApplication wampApp = null;
