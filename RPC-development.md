@@ -2,7 +2,7 @@ It is very easy to add new functions that can be called by WAMP clients:
 
 1) Create a new Java class that extends **WampModule**. The class must have a constructor with 1 parameter of the type [WampApplication](https://github.com/jmarine/wgs/wiki/API-classes#wiki-WampApplication).
 
-2) The class must also use the **@WampNamespace** annotation to specify the base URI of the procedures/topics that will be defined by the module.
+2) The class must also use the **@WampModuleName** annotation to specify the base URI of the procedures/topics that will be defined by the module.
 
 3) To develop new RPCs, define the methods as **public** and use the **@WampRPC** annotation (it has an optional "name" parameter to change the Java method name for the WAMP clients). You can also override the "onCall" method to intercept the RPCs, and add new business logic.
 
@@ -13,12 +13,12 @@ package org.acme.myapp;
 
 import org.wgs.wamp.WampApplication;
 import org.wgs.wamp.WampModule;
-import org.wgs.wamp.WampNamespace;
-import org.wgs.wamp.WampRPC;
 import org.wgs.wamp.WampSocket;
-import org.codehaus.jackson.node.ArrayNode;
+import org.wgs.wamp.annotation.WampModuleName;
+import org.wgs.wamp.annotation.WampRPC;
+import org.wgs.wamp.types.WampList;
 
-@WampNamespace("http://mycompany.domain/myservice")
+@WampNamespace("myservice")
 public class MyModule extends WampModule
 {
     private WampApplication wampApp = null;
@@ -28,30 +28,30 @@ public class MyModule extends WampModule
         this.wampApp = app;
     }
 
-    @WampRPC(name="sum")
-    public int sumArguments( /* WampSocket socket, */ ArrayNode args) throws Exception {
-        int sum = 0;
+    @WampRPC(name=".sum")
+    public long sumArguments( /* WampSocket socket, */ WampList args) throws Exception {
+        long sum = 0;
         for(int i = 0; i < args.size(); i++) {
-           sum += args.get(i).asInt();
+           sum += args.getLong(i);
         }
         return sum;
     }
 
     // NOTE: the method is not public neighter annotated with "WampRPC",
     // but "onCall" method can intercept the RPC and invoke it.
-    private int multiplyArguments( /* WampSocket socket, */ ArrayNode args) throws Exception {
-        int retval = args.get(0).asInt();
+    private long multiplyArguments( /* WampSocket socket, */ WampList args) throws Exception {
+        long retval = args.getLong(0);
         for(int i = 1; i < args.size(); i++) {
-           retval *= args.get(i).asInt();
+           retval *= args.getLong(i);
         }
         return retval;
     }
 
 
     @Override
-    public Object onCall(WampSocket socket, String method, ArrayNode args) throws Exception {
-        if(method.equals("multiply")) return multiplyArguments(args);
-        else return super.onCall(socket, method, args);  // to invoke the methods annotated with "WampRPC"
+    public Object onCall(WampCallController task, WampSocket clientSocket, String methodName, WampList args, WampDict argsKw, WampCallOptions options) throws Exception {
+        if(methodName.equals("myservice.multiply")) return multiplyArguments(args);
+        else return super.onCall(task, clientSocket, methodName, args, argsKw, options);  // to invoke the methods annotated with "WampRPC"
     }
 
 }
@@ -71,7 +71,7 @@ docroot=../wwwroot
 contexts=wamp1
 context.wamp1.uri=/myuri
 context.wamp1.modules=org.acme.myapp.MyModule
-context.wamp1.topics=http://mycompany.domain/myservice#topic1,http://mycompany.domain/myservice#topic2
+context.wamp1.topics=myservice.topic1,myservice.topic2
 
 ```
 
