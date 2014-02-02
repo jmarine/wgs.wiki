@@ -1,3 +1,4 @@
+* [WampBroker](#WampBroker)
 * [WampApplication](#WampApplication)
 * [WampEndpoint](#WampEndpoint)
 * [WampException](#WampException)
@@ -6,18 +7,29 @@
 * [WampTopic](#WampTopic)
 
 ------------------
-<a name="WampApplication"/>
-##### WampApplication methods #####
+<a name="WampBroker"/>
+##### WampBroker methods #####
 
-It provides WAMP services, and does the communications between the clients. It has the following methods to help the development of modules:
+It provides Pub/Sub communications between the publishers and consumers. It has the following methods to help the development of modules:
 
-* **createTopic(String topicFQname, WampTopicOptions options)**: dinamically creates a new topic to be used by WAMP clients.
+* **createTopic(WampApplication app, String topicFQname, WampTopicOptions options)**: dinamically creates a new topic to be used by WAMP clients.
 
 * **getTopic(String topicFQname)**: gets a WampTopic by its fully qualified name.
 
-* **removeTopic(String topicFQname)**: dinamically removes a topic.
+* **removeTopic(WampApplication app, String topicFQname)**: dinamically removes a topic.
 
-* **publishEvent(String publisherId, WampTopic topic, JsonNode event, Set<String> excluded, Set<String> eligible)**: broadcast an EVENT message with the "event" object data to the "eligible" list of clients (sessionIds), with the exception of the clients in the "excluded" list (sessionIds).
+* **publishEvent(Long id, WampTopic wampTopic, WampList payload, WampDict payloadKw, Set<Long> eligible, Set<Long> exclude, Long publisherId)**: broadcasts an EVENT message with the "event" object data to the "eligible" list of clients (sessionIds), with the exception of the clients in the "excluded" list (sessionIds).
+
+* **publishMetaEvent(Long id, WampTopic wampTopic, String metatopic, WampDict metaEventDetails, Long toClient)**: broadcasts a METAEVENT message with the "metatopic" and "metaEventDetails" information to all subscribed clients, or only to an specific client (when toClient is not null).
+
+
+------------------
+<a name="WampApplication"/>
+##### WampApplication methods #####
+
+It has the following methods to development custom modules:
+
+* **registerWampModule(Class moduleClass)**: registers a custom WampModule to the application.
 
 
 ------------------
@@ -35,11 +47,9 @@ It represents a websocket endpoint (URI), and implements the WAMP specification.
 <a name="WampException"/>
 ##### WampException methods ######
 
-It allows to propagate error information to clients (to generate CALLERROR messages from RPCs).
+It allows to propagate error information to clients (to generate ERROR messages).
 
-* **WampException(errorURI, errorDesc)**: Constructor with errorURI and errorDesc information.
-
-* **WampException(errorURI, errorDesc, errorDetails)**: Constructor with errorURI, errorDesc and errorDetails information.
+* **(WampDict errorDetails, String errorURI, WampList args, WampDict argsKw) **: Constructor
 
 
 ------------------------------
