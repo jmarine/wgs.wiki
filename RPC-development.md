@@ -18,7 +18,7 @@ import org.wgs.wamp.annotation.WampModuleName;
 import org.wgs.wamp.annotation.WampRPC;
 import org.wgs.wamp.types.WampList;
 
-@WampNamespace("myservice")
+@WampModuleName("myservice")
 public class MyModule extends WampModule
 {
     private WampApplication wampApp = null;
@@ -83,12 +83,14 @@ Code example:
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+
 import javax.websocket.Endpoint;
 import javax.websocket.server.ServerApplicationConfig;
 import javax.websocket.server.ServerEndpointConfig;
 
 import org.wgs.wamp.WampApplication;
-import org.wgs.wamp.WampEndpoint;
+import org.wgs.wamp.transport.http.websocket.WampEndpoint;
+import org.wgs.wamp.transport.http.websocket.WampEndpointConfig;
 
 
 public class MyApplicationConfig implements ServerApplicationConfig 
@@ -97,7 +99,7 @@ public class MyApplicationConfig implements ServerApplicationConfig
   public Set<ServerEndpointConfig> getEndpointConfigs(Set<Class<? extends Endpoint>> set) {
     return new HashSet<ServerEndpointConfig>() {
       {
-        add(new WampApplication(WampApplication.WAMPv2, MyEndpoint.class, "/myuri"));
+        add(new WampEndpointConfig(MyEndpoint.class, new WampApplication(WampApplication.WAMPv2, "/myuri")));
       }
     };
   }
@@ -114,8 +116,8 @@ public class MyApplicationConfig implements ServerApplicationConfig
         public void onApplicationStart(WampApplication app) { 
             super.onApplicationStart(app);
             app.registerWampModule(org.acme.myapp.MyModule.class); 
-            app.createTopic("http://mycompany.domain/myservice#topic1", null);
-            app.createTopic("http://mycompany.domain/myservice#topic2", null);
+            app.createTopic("myservice.topic1", null);
+            app.createTopic("myservice.topic2", null);
         }
     }
 
