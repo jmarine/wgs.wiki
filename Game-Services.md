@@ -25,7 +25,7 @@ The project WgsWebApp includes the "js/wgsclient.js" JavaScript library with fun
 ##### WGS functions:#####
 
 * **openIdConnect(provider, code, onstatechange)**
-* **login(nick, password, callback)**
+* **login(nick, password, callback(state,args))**: connection with WAMP-CRA authentication (callback with user information, but no permission information).
 * **register(nick, password, email, callback)**
 * **listApps(filterByDomain, callback)**
 * **listGroups(appId, callback)**
@@ -40,12 +40,20 @@ You can use a "null" value in "gid" parameter to create a new group, or the valu
 * **exitGroup(gid, callback)**
 * **setSubscriptionStatus(socket, topicName, newStatus)**
 
-##### Basic WAMP functions: #####
+##### WAMP v2 functions: #####
 
-* **prefix(prefix, url)**
-* **call(cmd, args, isOnlyOneArrayArg)**
-* **subscribe(topic, event_cb, metaevent_cb, options)**: available options:
-  + "clientSideOnly": allows to register callbacks on the client-side without sending a "SUBSCRIBE" message to the server (that can be useful when the subscription is implicity registered on the server-side module).
-* **unsubscribe(topic, event_cb, metaevent_cb, clientSideOnly)**
-* **publish(topic, event)**
-
+* **newid()**
+* **heartbeat(timeout, discard)**
+* **call(cmd, args, argsKw, options)**
+* **cancelCall(callID, options)**
+* **registerRPC(options, procedureURI, callback)**
+* **unregisterRPC(options, procedureURI, callback)**
+* **subscribe(topicURI, event_cb, metaevent_cb, options)**
+* **unsubscribe(topic, event_cb, metaevent_cb, options)**
+* **publish(topic, payload, payloadKw, options)**
+* **authreq(authKey, authExtra, callback)**: WAMP-CRA request
+* **auth(signature, callback)**: WAMP-CRA authenticatation
+* **connect(onstatechange)**: simple connection (without user authentication)
+* **login(user, password, callback(state,args))**: connection with WAMP-CRA authentication (callback with permission information, but no user information)
+* **send(msg)**
+* **close()**
