@@ -1,4 +1,4 @@
-It is very easy to add new functions that can be called by WAMP clients:
+This is the methodology to add new functions that can be called by WAMP clients:
 
 1) Create a new Java class that extends **WampModule**. The class must have a constructor with 1 parameter of the type [WampApplication](https://github.com/jmarine/wgs/wiki/API-classes#wiki-WampApplication).
 
@@ -63,7 +63,7 @@ public class MyModule extends WampModule
 * When using the standalone server: specify the canonical name of the classes in the "context.yourContextName.modules" property of the "wgs.properties" configuration file (separated by ',')
 
 
-Configuration example:
+Example:
 
 ```html
 docroot=../wwwroot
@@ -76,9 +76,9 @@ context.wamp1.topics=myservice.topic1,myservice.topic2
 ```
 
 
-* For GlassFish 4+: Create a classe derived from WampEndpoint that overrides onApplicationStart method to register the module classes and the needed topics used by your endpoint. And also, create another class derived from ServerApplicationConfig to configure the URL and the new endpoint class.
+* For GlassFish 4+: Create a classe derived from WampEndpoint that overrides onApplicationStart method to register the module instances and the needed topics used by your endpoint. And also, create another class derived from ServerApplicationConfig to configure the URL and the new endpoint class.
 
-Code example:
+Example:
 ```java
 import java.util.Collections;
 import java.util.HashSet;
@@ -115,7 +115,7 @@ public class MyApplicationConfig implements ServerApplicationConfig
         @Override
         public void onApplicationStart(WampApplication app) { 
             super.onApplicationStart(app);
-            app.registerWampModule(org.acme.myapp.MyModule.class); 
+            app.registerWampModule(new org.acme.myapp.MyModule()); 
             app.createTopic("myservice.topic1", null);
             app.createTopic("myservice.topic2", null);
         }
