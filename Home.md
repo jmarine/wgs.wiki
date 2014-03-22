@@ -3,7 +3,7 @@ WAMP services
 
 Features
 --------
-The current implementation supports the [WAMP v2](https://github.com/tavendo/WAMP/tree/master/spec) specification draft.
+The current implementation supports the [WAMP v2](http://wamp.ws) specification draft.
 
 Development guide
 -----------------
