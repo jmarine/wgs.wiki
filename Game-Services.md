@@ -19,7 +19,7 @@ context.wgs.modules=org.wgs.core.Module
 
 ### Provided services ###
 
-The project WgsWebApp includes the "js/wgsclient.js" JavaScript library with functions to easily use the game services RPCs and basic WAMP communications:
+The project WgsWebApp includes the "js/wamp2.js" and "js/wgs-client-2.0.js" JavaScript libraries with functions to easily use the game services RPCs and basic WAMP communications:
 
 
 ##### WGS functions:#####
