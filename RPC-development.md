@@ -28,7 +28,7 @@ public class MyModule extends WampModule
         this.wampApp = app;
     }
 
-    @WampRPC(name=".sum")
+    @WampRPC(name="sum")
     public long sumArguments( /* WampSocket socket, */ WampList args) throws Exception {
         long sum = 0;
         for(int i = 0; i < args.size(); i++) {
