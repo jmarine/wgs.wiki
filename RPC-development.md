@@ -68,10 +68,10 @@ Example:
 ```html
 docroot=../wwwroot
 
-contexts=wamp1
-context.wamp1.uri=/myuri
-context.wamp1.modules=org.acme.myapp.MyModule
-context.wamp1.topics=myservice.topic1,myservice.topic2
+contexts=app1
+context.app1.uri=/myuri
+context.app1.modules=org.acme.myapp.MyModule
+context.app1.topics=myservice.topic1,myservice.topic2
 
 ```
 
