@@ -116,8 +116,8 @@ public class MyApplicationConfig implements ServerApplicationConfig
         public void onApplicationStart(WampApplication app) { 
             super.onApplicationStart(app);
             app.registerWampModule(new org.acme.myapp.MyModule()); 
-            app.createTopic("myservice.topic1", null);
-            app.createTopic("myservice.topic2", null);
+            WampBroker.createTopic(app, "myservice.topic1", null);
+            WampBroker.createTopic(app, "myservice.topic2", null);
         }
     }
 
