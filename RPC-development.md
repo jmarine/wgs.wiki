@@ -76,7 +76,7 @@ context.app1.topics=myservice.topic1,myservice.topic2
 ```
 
 
-* For GlassFish 4+: Create a classe derived from WampEndpoint that overrides onApplicationStart method to register the module instances and the needed topics used by your endpoint. And also, create another class derived from ServerApplicationConfig to configure the URL and the new endpoint class.
+* For GlassFish 4+: Create a class derived from WampEndpoint and override onApplicationStart method, to register the module instances and create the application topics. Then, create another class derived from ServerApplicationConfig to configure the URL and your endpoint class.
 
 Example:
 ```java
