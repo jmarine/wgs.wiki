@@ -1,4 +1,4 @@
-The game services are implemented by **org.wgs.core.Module** class, that must be registered to the WampApplication context.
+The game services are implemented by **org.wgs.service.game.Module** class, that must be registered to the WampApplication context.
 
 ##### In Glassfish 4: #####
 
@@ -7,14 +7,14 @@ The project WgsWebApp includes the class "WgsApplicationConfig" class, that regi
 
 ##### In the standalone server: #####
 
-Set up the uri and the org.wgs.core.Module in the "wgs.properties" configuration file:
+Set up the uri and the org.wgs.service.game.Module in the "wgs.properties" configuration file:
 
 ```html
 docroot=../wwwroot
 
 contexts=wgs
 context.wgs.uri=/wgs
-context.wgs.modules=org.wgs.core.Module
+context.wgs.modules=org.wgs.service.game.Module
 ```
 
 ### Provided services ###
