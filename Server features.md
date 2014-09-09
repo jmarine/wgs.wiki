@@ -1,4 +1,4 @@
-The server side provides the following features:
+The server-side code provides the following features:
 
 **WAMP v2 Basic Profile:**
 
