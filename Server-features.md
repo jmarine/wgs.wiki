@@ -23,7 +23,6 @@ WAMP v2 Advanced Profile:
 *** Subscriber List
 
 * Remote Procedure Calls
-
 *** Caller Identification
 *** Progressive Call Results
 *** Canceling Calls
@@ -33,7 +32,6 @@ WAMP v2 Advanced Profile:
 *** Caller Exclusion
 
 * Authentication
-
 *** TLS Certificate-based Authentication
 *** WAMP Challenge-Response Authentication
 
