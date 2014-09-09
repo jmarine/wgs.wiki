@@ -38,4 +38,7 @@ The server-side code provides the following features:
 
 
 ##### **Other features:**
-* OAuth 2.0 code flow authentication with popular social sites
+* local user registration/authentication
+* authentication with Google+, Facebook, and OpenID Connect providers
+* lobby services (to create/list/join/automatch multi-player online games)
+* real-time presence and communications
