@@ -1,10 +1,10 @@
 The server-side code provides the following features:
 
-**WAMP v2 Basic Profile:**
+# **WAMP v2 Basic Profile:**
 
 * Fully supported
 
-**WAMP v2 Advanced Profile:**
+# **WAMP v2 Advanced Profile:**
 
 * Transports
   - WebSockets and HTTP Long-polling transports
@@ -36,5 +36,5 @@ The server-side code provides the following features:
   - WAMP Challenge-Response Authentication
 
 
-**Extra features:**
+# **Other features:**
 * OAuth 2.0 code flow authentication with popular social sites
