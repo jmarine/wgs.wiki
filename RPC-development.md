@@ -78,7 +78,7 @@ context.app1.topics=myservice.topic1,myservice.topic2
 
 4.2) Deployment with a JavaEE application server:
 
-If you want to use websockets, create a class derived from WampEndpoint and override onApplicationStart method, to register the module instances and create the application topics. Then, create another class derived from ServerApplicationConfig to configure the URL and your endpoint class.
+To use websockets, create a class derived from WampEndpoint and override onApplicationStart method, to register the module instances and create the application topics. Then, create another class derived from ServerApplicationConfig to configure the URL and your endpoint class.
 
 Example:
 ```java
