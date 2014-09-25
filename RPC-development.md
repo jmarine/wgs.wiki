@@ -76,7 +76,9 @@ context.app1.topics=myservice.topic1,myservice.topic2
 ```
 
 
-* For GlassFish 4+: Create a class derived from WampEndpoint and override onApplicationStart method, to register the module instances and create the application topics. Then, create another class derived from ServerApplicationConfig to configure the URL and your endpoint class.
+* To deploy in JavaEE application servers:
+
+    * If you want a websockets endpoint, create a class derived from WampEndpoint and override onApplicationStart method, to register the module instances and create the application topics. Then, create another class derived from ServerApplicationConfig to configure the URL and your endpoint class.
 
 Example:
 ```java
@@ -123,4 +125,25 @@ public class MyApplicationConfig implements ServerApplicationConfig
 
 }
     
+```
+
+    * If you want a HTTP long-polling endpoint, create a class derived from WampLongPollingServlet and override onApplicationStart method, to register the module instances and create the application topics:
+
+Example:
+```java
+import org.wgs.wamp.WampApplication;
+import org.wgs.wamp.transport.http.longpolling.WampLongPollingServlet;
+
+
+public class MyLongPollingServlet extends WampLongPollingServlet
+{
+    @Override
+    public void onApplicationStart(WampApplication app) 
+    {
+            app.registerWampModule(new org.acme.myapp.MyModule()); 
+            WampBroker.createTopic(app, "myservice.topic1", null);
+            WampBroker.createTopic(app, "myservice.topic2", null);
+    }
+    
+}
 ```
