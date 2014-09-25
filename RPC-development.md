@@ -78,7 +78,7 @@ context.app1.topics=myservice.topic1,myservice.topic2
 
 * To deploy in JavaEE application servers:
 
-    * If you want a websockets endpoint, create a class derived from WampEndpoint and override onApplicationStart method, to register the module instances and create the application topics. Then, create another class derived from ServerApplicationConfig to configure the URL and your endpoint class.
+    - If you want a websockets endpoint, create a class derived from WampEndpoint and override onApplicationStart method, to register the module instances and create the application topics. Then, create another class derived from ServerApplicationConfig to configure the URL and your endpoint class.
 
 Example:
 ```java
@@ -127,7 +127,7 @@ public class MyApplicationConfig implements ServerApplicationConfig
     
 ```
 
-    * If you want a HTTP long-polling endpoint, create a class derived from WampLongPollingServlet and override onApplicationStart method, to register the module instances and create the application topics:
+    - If you want a HTTP long-polling endpoint, create a class derived from WampLongPollingServlet and override onApplicationStart method, to register the module instances and create the application topics:
 
 Example:
 ```java
