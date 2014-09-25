@@ -58,9 +58,9 @@ public class MyModule extends WampModule
 ```
 
 
-4) Finally, attach the modules to the WAMP application context (uri):
+4) Finally, attach the modules to the WAMP application context (uri).
 
-* When using the standalone server: specify the canonical name of the classes in the "context.yourContextName.modules" property of the "wgs.properties" configuration file (separated by ',')
+4.1) Deployment with the standalone server: specify the canonical name of the classes in the "context.yourContextName.modules" property of the "wgs.properties" configuration file (separated by ',')
 
 
 Example:
@@ -76,9 +76,9 @@ context.app1.topics=myservice.topic1,myservice.topic2
 ```
 
 
-* To deploy in JavaEE application servers:
+4.2) Deployment with a JavaEE application server:
 
-    - If you want a websockets endpoint, create a class derived from WampEndpoint and override onApplicationStart method, to register the module instances and create the application topics. Then, create another class derived from ServerApplicationConfig to configure the URL and your endpoint class.
+If you want to use websockets, create a class derived from WampEndpoint and override onApplicationStart method, to register the module instances and create the application topics. Then, create another class derived from ServerApplicationConfig to configure the URL and your endpoint class.
 
 Example:
 ```java
@@ -127,14 +127,15 @@ public class MyApplicationConfig implements ServerApplicationConfig
     
 ```
 
-    - If you want a HTTP long-polling endpoint, create a class derived from WampLongPollingServlet and override onApplicationStart method, to register the module instances and create the application topics:
+
+If you want HTTP long-polling support, create a class derived from WampLongPollingServlet and override onApplicationStart method, to register the module instances and create the application topics:
 
 Example:
 ```java
 import org.wgs.wamp.WampApplication;
 import org.wgs.wamp.transport.http.longpolling.WampLongPollingServlet;
 
-
+@WebServlet(urlPatterns = "/myuri-longpoll", asyncSupported = true)
 public class MyLongPollingServlet extends WampLongPollingServlet
 {
     @Override
