@@ -21,7 +21,7 @@ import org.wgs.wamp.types.WampList;
 @WampModuleName("myservice")
 public class MyModule extends WampModule
 {
-    private WampApplication wampApp = null;
+    private WampApplication wampApp;
 
     public MyModule(WampApplication app) {
         super(app);
