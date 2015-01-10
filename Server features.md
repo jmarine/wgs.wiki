@@ -42,4 +42,5 @@ The server-side code provides the following features:
 * authentication with Google+, Facebook, and OpenID Connect providers
 * lobby services (to create/list/join/automatch multi-player online games)
 * real-time presence and communications
+* offline notifications (Facebook alerts).
 * clustering
