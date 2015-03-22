@@ -11,9 +11,6 @@ The server-side code provides the following features:
   - WebSockets and HTTP Long-polling transports
   - Compatible with Batched transports
 
-* Session Management
-  - Heartbeats
-
 * Publish & Subscribe
   - Subscriber Black- and Whitelisting
   - Publisher Exclusion
