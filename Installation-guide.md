@@ -1,4 +1,4 @@
-Setup:
+Setup
 --------
 A database is required for data persistence. By default, the WGS standalone server uses an embedded Derby database instance.
 
@@ -15,7 +15,7 @@ Also, you can use Ant building tool:
 ```
 
 
-Running:
+Running
 -------
 ```
 > java -jar WgsAPI.jar wgs.properties
@@ -37,11 +37,11 @@ You can also create your own private WGS server easily with Docker:
 > docker run -it --rm -p 8080:8080 -v /local/game:/var/www/html/game jmarine/wgs
 ```
 
-GCM notifications:
+GCM notifications
 --------
 Use the Google's developer console, and create a new project. Then, enable "Google Cloud Messaging for Android"  and "Google+" APIs. Finally, create an API credentials, and save the key in the file "GCM-YourProjectNameInGoogle.key" (located at the server's working directory).
 
-OAuth 2.0:
+OAuth 2.0
 -------
 To authenticate users with OAuth 2.0 providers (Google, Facebook, etc), you generally have to create an API key in their administration console. Then, you have to manually insert the client id/key, and the provider URLs in the database.
 
