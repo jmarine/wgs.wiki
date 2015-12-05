@@ -1,3 +1,15 @@
+### Docker ###
+
+You can easily create your own private WGS server with Docker:
+
+```
+> docker pull jmarine/wgs
+> docker run -it --rm -p 8080:8080 -v /local/game:/var/www/html/game jmarine/wgs
+```
+
+
+### Manual installation ###
+
 ##### Setup #####
 
 A database is required for data persistence. By default, the WGS standalone server uses an embedded Derby database instance.
@@ -48,11 +60,3 @@ Use the Google's developer console, and create a new project. Then, enable "Goog
 
 
 
-##### Docker #####
-
-You can also create your own private WGS server easily with Docker:
-
-```
-> docker pull jmarine/wgs
-> docker run -it --rm -p 8080:8080 -v /local/game:/var/www/html/game jmarine/wgs
-```
