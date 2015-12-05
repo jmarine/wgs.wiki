@@ -20,7 +20,7 @@ Running:
 ```
 > java -jar WgsAPI.jar wgs.properties
 ```
-Also, you also set other parameters to setup heap size, logging properties, etc.
+Also, you can setup other parameters to configure heap size, logging properties, etc.
 
 
 Post-installation setup:
