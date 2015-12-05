@@ -28,15 +28,6 @@ Also, you can setup other parameters to configure heap size, logging properties,
 When the WGS server is running, you can access the [WGS's administration page](http://localhost:8080/wgstest.html), to create/setup the game names (min/max user count by group, roles, etc.).
 
 
-##### Docker #####
-
-You can also create your own private WGS server easily with Docker:
-
-```
-> docker pull jmarine/wgs
-> docker run -it --rm -p 8080:8080 -v /local/game:/var/www/html/game jmarine/wgs
-```
-
 ##### OAuth 2.0 #####
 
 To authenticate users with OAuth 2.0 providers (Google, Facebook, etc), you generally have to create an API key in their administration console. Then, you have to manually insert the client id/key, and the provider URLs in the database.
@@ -56,3 +47,12 @@ VALUES ('http://YOUR_DOMAIN/GAME_NAME/oauth2callback.html?provider=accounts.goog
 Use the Google's developer console, and create a new project. Then, enable "Google Cloud Messaging for Android"  and "Google+" APIs. Finally, create an API credentials, and save the key in the file "GCM-YourProjectNameInGoogle.key" (located at the server's working directory).
 
 
+
+##### Docker #####
+
+You can also create your own private WGS server easily with Docker:
+
+```
+> docker pull jmarine/wgs
+> docker run -it --rm -p 8080:8080 -v /local/game:/var/www/html/game jmarine/wgs
+```
