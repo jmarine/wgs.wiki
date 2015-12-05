@@ -1,5 +1,6 @@
 Development guide
 =================
+* [Installation guide](https://github.com/jmarine/wampservices/wiki/Installation-guide)
 * [Source code](https://github.com/jmarine/wampservices/wiki/Source-code)
 * [Server features](https://github.com/jmarine/wgs/wiki/Server-features)
 * [RPC development](https://github.com/jmarine/wampservices/wiki/RPC-development)
