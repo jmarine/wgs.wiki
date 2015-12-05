@@ -2,14 +2,17 @@ Setup:
 --------
 A database is required for data persistence. By default, the WGS standalone server uses an embedded Derby database instance.
 
-So, you need to configure the "wgs.properties" file with database's access parameters (JDBC url, user and password), HTTP/S ports to be used, optional clustering parameters, and application contexts.
+So, you will probably need to configure the "wgs.properties" file with the database's access parameters (JDBC url, user and password), HTTP/S ports to be used, optional clustering parameters, and application contexts.
 
 
 Building
 ------
-You can use NetBeans to open, add JDBC drivers, and build the project.
+You can use NetBeans to open the WgsAPI project, add JDBC drivers, and build it.
+
 Also, you can use Ant building tool:
+```
 ant -f build.xml jar
+```
 
 
 Running:
@@ -19,7 +22,7 @@ java -jar WgsAPI.jar wgs.properties
 
 Post-installation setup:
 ------
-When the server is running, you can access the [WGS's administration page](http://localhost:8080/wgstest.html), to create/setup the game names (min/max user count by group, roles, etc.).
+When the WGS server is running, you can access the [WGS's administration page](http://localhost:8080/wgstest.html), to create/setup the game names (min/max user count by group, roles, etc.).
 
 
 Docker
@@ -46,5 +49,5 @@ INSERT INTO APP.OIDC_PROVIDER (PROVIDER_DOMAIN, ACCESS_TOKEN_URL, AUTH_ENDPOINT_
 VALUES ('accounts.google.com', 'https://accounts.google.com/o/oauth2/token', 'https://accounts.google.com/o/oauth2/auth', 0, 'https://accounts.google.com/o/oauth2/register', 'https://www.googleapis.com/oauth2/v1/userinfo');
 
 INSERT INTO APP.OIDC_CLIENT (REDIRECT_URL, CLIENT_EXPIRATION, CLIENT_ID, CLIENT_SECRET, REGISTRATION_ACCESS_TOKEN, REGISTRATION_CLIENT_URI, PROVIDER_DOMAIN) 
-VALUES ('http://localhost:8080/webgl8x8boardgames/oauth2callback.html?provider=accounts.google.com', NULL, 'YOUR_CLIENT_ID', 'YOUR_CLIENT_SECRET', NULL, NULL, 'accounts.google.com');
+VALUES ('http://YOUR_DOMAIN/GAME_NAME/oauth2callback.html?provider=accounts.google.com', NULL, 'YOUR_CLIENT_ID', 'YOUR_CLIENT_SECRET', NULL, NULL, 'accounts.google.com');
 ```
