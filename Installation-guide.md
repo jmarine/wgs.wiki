@@ -11,13 +11,13 @@ You can use NetBeans to open the WgsAPI project, add JDBC drivers, and build it.
 
 Also, you can use Ant building tool:
 ```
-ant -f build.xml jar
+> ant -f build.xml jar
 ```
 
 
 Running:
 -------
-java -jar WgsAPI.jar wgs.properties
+> java -jar WgsAPI.jar wgs.properties
 
 
 Post-installation setup:
@@ -30,8 +30,8 @@ Docker
 You can also create your own private WGS server easily with Docker:
 
 ```
-docker pull jmarine/wgs
-docker run -it --rm -p 8080:8080 -v /local/game:/var/www/html/game jmarine/wgs
+> docker pull jmarine/wgs
+> docker run -it --rm -p 8080:8080 -v /local/game:/var/www/html/game jmarine/wgs
 ```
 
 GCM notifications:
