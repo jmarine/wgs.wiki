@@ -8,7 +8,7 @@ You can easily create your own private WGS server with Docker:
 ```
 
 
-### Manual installation ###
+### Detailed installation ###
 
 ##### Setup #####
 
