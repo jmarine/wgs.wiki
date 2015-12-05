@@ -4,7 +4,7 @@ You can easily create your own private WGS server with Docker:
 
 ```
 > docker pull jmarine/wgs
-> docker run -it --rm -p 8080:8080 -v /local/game:/var/www/html/game jmarine/wgs
+> docker run -d -p 8080:8080 -v /local/game:/var/www/html/game jmarine/wgs
 ```
 
 
