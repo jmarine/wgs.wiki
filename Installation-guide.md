@@ -44,7 +44,7 @@ To authenticate users with OAuth 2.0 providers (Google, Facebook, etc), you gene
 For example, to allow access with Google's accounts. You have to create a new OAuth 2.0 credential ID from Google's developer console, and configure the database:
 
 ```sql
-INSERT INTO APP.OIDC_PROVIDER (PROVIDER_DOMAIN, ACCESS_TOKEN_URL, AUTH_ENDPOINT_URL, "DYNAMIC", REGISTRATION_URL, USERINFO_URL) 
+INSERT INTO APP.OIDC_PROVIDER (PROVIDER_DOMAIN, ACCESS_TOKEN_URL, AUTH_ENDPOINT_URL, DYNAMIC, REGISTRATION_URL, USERINFO_URL) 
 VALUES ('accounts.google.com', 'https://accounts.google.com/o/oauth2/token', 'https://accounts.google.com/o/oauth2/auth', 0, 'https://accounts.google.com/o/oauth2/register', 'https://www.googleapis.com/oauth2/v1/userinfo');
 
 INSERT INTO APP.OIDC_CLIENT (REDIRECT_URL, CLIENT_EXPIRATION, CLIENT_ID, CLIENT_SECRET, REGISTRATION_ACCESS_TOKEN, REGISTRATION_CLIENT_URI, PROVIDER_DOMAIN) 
