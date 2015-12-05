@@ -17,7 +17,10 @@ Also, you can use Ant building tool:
 
 Running:
 -------
+```
 > java -jar WgsAPI.jar wgs.properties
+```
+Also, you also set other parameters to setup heap size, logging properties, etc.
 
 
 Post-installation setup:
