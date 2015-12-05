@@ -1,6 +1,6 @@
 User guide
 ===========
-* [Installation guide](https://github.com/jmarine/wampservices/wiki/Installation-guide)
+* [Installation](https://github.com/jmarine/wampservices/wiki/Installation-guide)
 
 Developer guide
 ===========
