@@ -27,10 +27,10 @@ Also, you can use Ant building tool:
 ```
 
 
-##### Running #####
+##### Running (standalone server) #####
 
 ```
-> java -jar WgsAPI.jar wgs.properties
+> java -jar dist/WgsAPI.jar wgs.properties
 ```
 Also, you can setup other parameters to configure heap size, logging properties, etc.
 
