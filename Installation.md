@@ -56,7 +56,7 @@ VALUES ('http://YOUR_DOMAIN/GAME_NAME/oauth2callback.html?provider=accounts.goog
 
 ##### GCM notifications #####
 
-Use the Google's developer console, and create a new project. Then, enable "Google Cloud Messaging for Android"  and "Google+" APIs. Finally, create an API credentials, and save the key in the file "GCM-YourProjectNameInGoogle.key" (located at the server's working directory).
+Use the Google's developer console, and create a new project. Then, enable "Google Cloud Messaging for Android"  and "Google+" APIs. Finally, create an API credential ID, and save the key in the file "GCM-YourProjectNameInGoogle.key" (located at the server's working directory).
 
 
 
