@@ -1,12 +1,12 @@
-Setup
---------
+##### Setup #####
+
 A database is required for data persistence. By default, the WGS standalone server uses an embedded Derby database instance.
 
 So, you will probably need to configure the "wgs.properties" file with the database's access parameters (JDBC url, user and password), HTTP/S ports to be used, optional clustering parameters, and application contexts.
 
 
-Building
-------
+##### Building #####
+
 You can use NetBeans to open the WgsAPI project, add JDBC drivers, and build it.
 
 Also, you can use Ant building tool:
@@ -15,21 +15,21 @@ Also, you can use Ant building tool:
 ```
 
 
-Running
--------
+##### Running #####
+
 ```
 > java -jar WgsAPI.jar wgs.properties
 ```
 Also, you can setup other parameters to configure heap size, logging properties, etc.
 
 
-Post-installation setup:
-------
+##### Post-installation setup #####
+
 When the WGS server is running, you can access the [WGS's administration page](http://localhost:8080/wgstest.html), to create/setup the game names (min/max user count by group, roles, etc.).
 
 
-Docker
--------
+##### Docker #####
+
 You can also create your own private WGS server easily with Docker:
 
 ```
@@ -37,12 +37,8 @@ You can also create your own private WGS server easily with Docker:
 > docker run -it --rm -p 8080:8080 -v /local/game:/var/www/html/game jmarine/wgs
 ```
 
-GCM notifications
---------
-Use the Google's developer console, and create a new project. Then, enable "Google Cloud Messaging for Android"  and "Google+" APIs. Finally, create an API credentials, and save the key in the file "GCM-YourProjectNameInGoogle.key" (located at the server's working directory).
+##### OAuth 2.0 #####
 
-OAuth 2.0
--------
 To authenticate users with OAuth 2.0 providers (Google, Facebook, etc), you generally have to create an API key in their administration console. Then, you have to manually insert the client id/key, and the provider URLs in the database.
 
 For example, to allow access with Google's accounts. You have to create a new OAuth 2.0 credential ID from Google's developer console, and configure the database:
@@ -54,3 +50,9 @@ VALUES ('accounts.google.com', 'https://accounts.google.com/o/oauth2/token', 'ht
 INSERT INTO APP.OIDC_CLIENT (REDIRECT_URL, CLIENT_EXPIRATION, CLIENT_ID, CLIENT_SECRET, REGISTRATION_ACCESS_TOKEN, REGISTRATION_CLIENT_URI, PROVIDER_DOMAIN) 
 VALUES ('http://YOUR_DOMAIN/GAME_NAME/oauth2callback.html?provider=accounts.google.com', NULL, 'YOUR_CLIENT_ID', 'YOUR_CLIENT_SECRET', NULL, NULL, 'accounts.google.com');
 ```
+
+##### GCM notifications #####
+
+Use the Google's developer console, and create a new project. Then, enable "Google Cloud Messaging for Android"  and "Google+" APIs. Finally, create an API credentials, and save the key in the file "GCM-YourProjectNameInGoogle.key" (located at the server's working directory).
+
+
