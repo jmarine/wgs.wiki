@@ -37,7 +37,7 @@ Also, you can setup other parameters to configure heap size, logging properties,
 
 ##### Post-installation setup #####
 
-When the WGS server is running, you can access the [WGS's administration page](http://localhost:8080/wgstest.html), to create/setup the game names (min/max user count by group, roles, etc.).
+When the WGS server is running, you can access the [WGS's administration page](http://localhost:8080/admin.html), to create/setup the game names (min/max user count by group, roles, etc.).
 
 
 ##### OAuth 2.0 #####
