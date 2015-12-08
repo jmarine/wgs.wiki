@@ -32,7 +32,7 @@ Also, you can use Ant building tool:
 ```
 > java -jar dist/WgsAPI.jar wgs.properties
 ```
-Also, you can setup other parameters to configure heap size, logging properties, etc.
+Also, you can set other parameters to configure Java heap size, logging properties, etc.
 
 
 ##### Post-installation setup #####
