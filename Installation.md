@@ -7,13 +7,13 @@ You can easily create your own private WGS server with Docker:
 
 > export NET=dmz
 > docker network create $NET
-> docker run -it --rm --name wgs-master --hostname=wgs-master -p 8080:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
+> docker run -d --name wgs-master --hostname=wgs-master -p 8080:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
 ```
 
 And you can also create federated nodes with:
 ```
-> docker run -it --rm --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-federated-node-01 --hostname wgs-federated-node-01 -p 8081:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
-> docker run -it --rm --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-federated-node-02 --hostname wgs-federated-node-02 -p 8082:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
+> docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-federated-node-01 --hostname wgs-federated-node-01 -p 8081:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
+> docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-federated-node-02 --hostname wgs-federated-node-02 -p 8082:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
 ...
 ```
 
