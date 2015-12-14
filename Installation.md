@@ -10,7 +10,7 @@ You can easily create your own private WGS server with Docker:
 > docker run -d --name wgs-master --hostname=wgs-master -p 8080:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
 ```
 
-And you can also create federated nodes with:
+Also, you can create a cluster of federated nodes with:
 ```
 > docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-node-02 --hostname wgs-node-02 -p 8082:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
 > docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-node-03 --hostname wgs-node-03 -p 8083:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
