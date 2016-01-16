@@ -31,7 +31,7 @@ So, you will probably need to configure the "wgs.properties" file with the datab
 
 You can use NetBeans to open the WgsAPI project, add JDBC drivers, and build it.
 
-Also, you can use Ant building tool:
+Or you can use Ant building tool (default configuration with embedded Derby database):
 ```
 > ant -f build.xml jar
 ```
