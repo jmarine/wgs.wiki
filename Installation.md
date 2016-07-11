@@ -48,7 +48,9 @@ Also, you can set other parameters to configure Java heap size, logging properti
 
 ### Post-installation setup ###
 
-When the WGS server is running, you can access the [WGS's administration page](http://localhost:8080/admin.html), to create/setup the game names (min/max user count by group, roles, etc.).
+##### Create applications #####
+
+When the WGS server is running, you can access the [WGS's administration page](http://localhost:8080/admin.html), to create/setup the game names (and other settings like roles, min/max user count by group, etc.).
 
 
 ##### OAuth 2.0 #####
