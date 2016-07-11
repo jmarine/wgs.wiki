@@ -1,4 +1,4 @@
-### Docker ###
+### Quick installation with Docker ###
 
 You can easily create your own private WGS server with Docker:
 
@@ -19,7 +19,7 @@ Also, you can create a cluster of federated nodes with:
 ```
 
 
-### Detailed installation ###
+### Installation instructions (without Docker) ###
 
 ##### Setup #####
 
