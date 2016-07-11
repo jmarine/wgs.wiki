@@ -10,6 +10,8 @@ You can easily create your own private WGS server with Docker:
 > docker volume create --name wgs-data
 > docker run -d --name wgs-master --hostname=wgs-master -p 8080:8080 --net=$NET -v wgs-data:/var/opt/wgs -v /local/game:/var/www/html/game jmarine/wgs
 ```
+It embbeds a Derby database instance, that is exposed at container's port 15270 
+(user: APP, password: adminadmin).
 
 Also, you can create a cluster of federated nodes with:
 ```
@@ -17,6 +19,7 @@ Also, you can create a cluster of federated nodes with:
 > docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-node-03 --hostname wgs-node-03 -p 8083:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
 ...
 ```
+
 See [post-installation instructions](https://github.com/jmarine/wgs/wiki/Installation#post-installation-instructions).
 
 
