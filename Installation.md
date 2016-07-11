@@ -46,7 +46,7 @@ Or you can use Ant building tool (default configuration with embedded Derby data
 Also, you can set other parameters to configure Java heap size, logging properties, etc.
 
 
-##### Post-installation setup #####
+### Post-installation setup ###
 
 When the WGS server is running, you can access the [WGS's administration page](http://localhost:8080/admin.html), to create/setup the game names (min/max user count by group, roles, etc.).
 
