@@ -1,4 +1,4 @@
-### Quick installation with Docker ###
+### Quick installation (with Docker) ###
 
 You can easily create your own private WGS server with Docker:
 
