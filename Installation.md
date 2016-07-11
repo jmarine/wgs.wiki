@@ -17,7 +17,7 @@ Also, you can create a cluster of federated nodes with:
 > docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-node-03 --hostname wgs-node-03 -p 8083:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
 ...
 ```
-See [post-installation setup](https://github.com/jmarine/wgs/wiki/Installation#post-installation-setup).
+See [post-installation instructions](https://github.com/jmarine/wgs/wiki/Installation#post-installation-instructions).
 
 
 ### Installation instructions (without Docker) ###
@@ -47,7 +47,7 @@ Or you can use Ant building tool (default configuration with embedded Derby data
 Also, you can set other parameters to configure Java heap size, logging properties, etc.
 
 
-### Post-installation setup ###
+### Post-installation instructions ###
 
 ##### Create applications #####
 
