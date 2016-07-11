@@ -25,7 +25,7 @@ See [post-installation instructions](https://github.com/jmarine/wgs/wiki/Install
 
 ### Installation instructions (without Docker) ###
 
-##### Setup #####
+##### Project setup #####
 
 A database is required for data persistence. By default, the WGS standalone server uses an embedded Derby database instance.
 
