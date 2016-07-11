@@ -6,8 +6,8 @@ You can easily create your own private WGS server with Docker:
 > docker pull jmarine/wgs
 
 > export NET=dmz
-> docker volume create wgs-data
 > docker network create $NET
+> docker volume create wgs-data
 > docker run -d --name wgs-master --hostname=wgs-master -p 8080:8080 --net=$NET -v wgs-data:/var/opt/wgs -v /local/game:/var/www/html/game jmarine/wgs
 ```
 
