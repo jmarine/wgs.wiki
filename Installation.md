@@ -15,10 +15,11 @@ You can easily create your own private WGS server with Docker:
 It starts a web server at port **8080** and an embedded Derby database at port **15270**<br />
 (user: APP, password: adminadmin).
 
-Also, you can create a cluster of federated nodes with:
+Also, you can create a cluster of federated nodes:
 ```
-> docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-node-02 --hostname wgs-node-02 -p 8082:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
-> docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-node-03 --hostname wgs-node-03 -p 8083:8080 --net=$NET -v /local/game:/var/www/html/game jmarine/wgs
+> docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-federated-01 --hostname wgs-federated-01 -p 8081:8080 --net=$NET -v wgs-etc:/etc/opt/wgs -v wgs-wwwroot:/var/www/html  -v /local/game:/var/www/html/game jmarine/wgs
+> docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-federated-02 --hostname wgs-federated-node-02 -p 8082:8080 --net=$NET -v wgs-etc:/etc/opt/wgs -v wgs-wwwroot:/var/www/html  -v /local/game:/var/www/html/game jmarine/wgs
+> docker run -d --env WGS_NODE_TYPE=federated --env WGS_MASTER_NODE=wgs-master --name=wgs-federated-03 --hostname wgs-federated-03 -p 8083:8080 --net=$NET -v wgs-etc:/etc/opt/wgs -v wgs-wwwroot:/var/www/html  -v /local/game:/var/www/html/game jmarine/wgs
 ...
 ```
 
