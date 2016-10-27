@@ -7,8 +7,10 @@ You can easily create your own private WGS server with Docker:
 
 > export NET=dmz
 > docker network create $NET
+> docker volume create --name wgs-etc
 > docker volume create --name wgs-data
-> docker run -d --name wgs-master --hostname=wgs-master -p 8080:8080 -p 15270:15270 --net=$NET -v wgs-data:/var/opt/wgs -v /local/game:/var/www/html/game jmarine/wgs
+> docker volume create --name wgs-wwwroot
+> docker run -d --name wgs-master --hostname=wgs-master -p 8080:8080 -p 15270:15270 --net=$NET -v wgs-data:/var/opt/wgs -v wgs-etc:/etc/opt/wgs -v wgs-wwwroot:/var/www/html -v /local/game:/var/www/html/game jmarine/wgs
 ```
 It starts a web server at port **8080** and an embedded Derby database at port **15270**<br />
 (user: APP, password: adminadmin).
