@@ -32,7 +32,7 @@ See [post-installation instructions](https://github.com/jmarine/wgs/wiki/Install
 
 A database is required for data persistence. By default, the WGS standalone server uses an embedded Derby database instance.
 
-So, you will probably need to configure the "wgs.properties" file with the database's access parameters (JDBC url, user and password), HTTP/S ports to be used, optional clustering parameters, and application contexts.
+So, you will probably need to configure the "wgs.properties" file with the database's access parameters (JDBC driverClassName, url, username and password), HTTP/S ports to be used, optional clustering parameters, and application contexts.
 
 
 ##### Building #####
