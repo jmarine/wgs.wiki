@@ -39,16 +39,16 @@ So, you will probably need to configure the "wgs.properties" file with the datab
 
 You can use NetBeans to open the WgsAPI project, add JDBC drivers, and build it.
 
-Or you can use Ant building tool (default configuration with embedded Derby database):
+Or you can use Maven 3.8.6 building tool (default configuration with embedded Derby database):
 ```
-> ant -f build.xml jar
+> mvn -Duser.home=/path/WgsAPI install
 ```
 
 
 ##### Running (standalone server) #####
 
 ```
-> java -jar dist/WgsAPI.jar wgs.properties
+> java -Djava.util.logging.config.file=logging.properties -Dderby.drda.host=127.0.0.1 -Dderby.drda.portNumber=15270 -jar target/WgsAPI.jar wgs.properties
 ```
 Also, you can set other parameters to configure Java heap size, logging properties, etc.
 
@@ -58,6 +58,8 @@ Also, you can set other parameters to configure Java heap size, logging properti
 ##### Create applications #####
 
 When the WGS server is running, you can access the [WGS's administration page](http://localhost:8080/admin.html), to create/setup the game names (and other settings like roles, min/max user count by group, etc.).
+
+*Important note:* Docker image only supports "chess", "chess960", "checkers" and "draughts" games.
 
 
 ##### OAuth 2.0 #####
