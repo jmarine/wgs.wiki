@@ -59,7 +59,7 @@ Also, you can set other parameters to configure Java heap size, logging properti
 
 When the WGS server is running, you can access the [WGS's administration page](http://localhost:8080/admin.html), to create/setup the game names (and other settings like roles, min/max user count by group, etc.).
 
-*Important note:* Docker image only supports "chess", "chess960", "checkers" and "draughts" games.
+*Important note:* Docker image only supports "chess", "chess960", "checkers", "draughts", "dama" and "breakthrough" games.
 
 
 ##### OAuth 2.0 #####
